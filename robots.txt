@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alsalafi9ali9-pixel.github.io/ali-najeeb/sitemap.xml
