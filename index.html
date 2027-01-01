@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -252,9 +252,35 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 .wa{position:fixed;bottom:22px;inset-inline-end:22px;z-index:40;width:58px;height:58px;border-radius:50%;background:#1f8f4e;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.25)}
 .wa svg{width:28px;height:28px;fill:#fff}
+
+/* ===== الحركات ===== */
+.progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:var(--orange);z-index:50;transition:width .1s linear}
+header{transition:box-shadow .3s,background .3s}
+header.scrolled{box-shadow:0 6px 24px rgba(10,20,40,.08)}
+.nav nav a.active{color:var(--ink);border-color:var(--orange)}
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+.js .hero-text .inner>*{opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.js .hero-text .inner>*:nth-child(2){animation-delay:.12s}
+.js .hero-text .inner>*:nth-child(3){animation-delay:.24s}
+.js .hero-text .inner>*:nth-child(4){animation-delay:.36s}
+.js .hero-text .inner>*:nth-child(5){animation-delay:.48s}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero-pic>img{animation:kb 18s ease-out forwards;transform-origin:center 30%}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.js .idcard{opacity:0;animation:rise .9s .6s cubic-bezier(.2,.7,.2,1) forwards;transform:translateY(20px)}
+.paper,.edu,.svc,.feat .shot,.screen{transition:transform .35s,box-shadow .35s,border-color .35s}
+.paper:hover,.edu:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(16,20,24,.08);border-color:color-mix(in srgb,var(--blue) 35%,var(--line))}
+.svc:hover h3{color:var(--blue)}
+.feat:hover .shot{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.timeline li{transition:background .3s}
+.timeline li:hover{background:color-mix(in srgb,var(--blue) 4%,transparent)}
+.kicker{position:relative}
+@media(prefers-reduced-motion:reduce){.js .reveal,.js .hero-text .inner>*,.js .idcard{opacity:1!important;transform:none!important;animation:none!important}.hero-pic>img{animation:none}}
 </style>
 </head>
 <body>
+<div class="progress" id="prog"></div>
 
 <header>
   <div class="wrap nav">
@@ -304,17 +330,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <div class="figures">
   <div class="wrap">
-    <div class="fig"><b>3+</b><span lang="ar">سنوات من الخبرة الميدانية</span><span lang="en">Years of site experience</span></div>
-    <div class="fig"><b>2,800 m²</b><span lang="ar">مساحة المشروع الحالي</span><span lang="en">Current project area</span></div>
-    <div class="fig"><b>$2M</b><span lang="ar">قيمة المشروع الحالي</span><span lang="en">Current project value</span></div>
-    <div class="fig"><b>9</b><span lang="ar">مهندسين تحت إدارتي وتنسيقي</span><span lang="en">Engineers led &amp; coordinated</span></div>
+    <div class="fig reveal"><b>3+</b><span lang="ar">سنوات من الخبرة الميدانية</span><span lang="en">Years of site experience</span></div>
+    <div class="fig reveal"><b>2,800 m²</b><span lang="ar">مساحة المشروع الحالي</span><span lang="en">Current project area</span></div>
+    <div class="fig reveal"><b>$2M</b><span lang="ar">قيمة المشروع الحالي</span><span lang="en">Current project value</span></div>
+    <div class="fig reveal"><b>9</b><span lang="ar">مهندسين تحت إدارتي وتنسيقي</span><span lang="en">Engineers led &amp; coordinated</span></div>
   </div>
 </div>
 
 <!-- ===== المسار المهني ===== -->
 <section id="career">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div>
         <p class="kicker"><span lang="ar">المسار المهني</span><span lang="en">Career</span></p>
         <h2><span lang="ar">من التنفيذ في الموقع إلى قيادة الفرق الهندسية</span><span lang="en">From site execution to leading engineering teams</span></h2>
@@ -322,17 +348,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <p><span lang="ar">خبرة متدرجة في الإشراف على المباني الحكومية والتجارية، وحساب الكميات، والتصميم بالحاسوب.</span><span lang="en">Progressive experience in supervising government and commercial buildings, quantity surveying and computer-aided design.</span></p>
     </div>
     <ol class="timeline">
-      <li>
+      <li class="reveal">
         <div class="t-date">2025 — <span lang="ar">الآن</span><span lang="en">Present</span></div>
         <div class="t-role"><h3><span lang="ar">مهندس موقع</span><span lang="en">Site Engineer</span><span class="now"><span lang="ar">حالياً</span><span lang="en">Current</span></span></h3><span><span lang="ar">شركة بيت الفتيان · كركوك</span><span lang="en">Beit Al-Fityan Company · Kirkuk</span></span></div>
         <p class="t-desc"><span lang="ar">الإشراف على الأعمال الإنشائية والمعمارية لمبنى تجاري من سرداب وستة طوابق، وقيادة مهندسَين والتنسيق مع سبعة مهندسين من شركات المقاولين الثانويين، ومتابعة التقدم وفحوصات الجودة.</span><span lang="en">Supervising structural and architectural works on a basement + 6-floor commercial building, leading 2 engineers and coordinating 7 subcontractor engineers, tracking progress and quality control.</span></p>
       </li>
-      <li>
+      <li class="reveal">
         <div class="t-date">2024 — <span lang="ar">الآن</span><span lang="en">Present</span></div>
         <div class="t-role"><h3><span lang="ar">مهندس تصميم وحساب كميات</span><span lang="en">Design &amp; Quantity Survey Engineer</span></h3><span><span lang="ar">مكتب هندسي خاص · عن بُعد، دوام جزئي</span><span lang="en">Private engineering office · Remote, part-time</span></span></div>
         <p class="t-desc"><span lang="ar">إعداد المخططات الهندسية ببرنامج AutoCAD، والنماذج ثلاثية الأبعاد، وجداول الكميات واستخراج الكميات من المخططات.</span><span lang="en">Preparing AutoCAD drawings, 3D models, bills of quantities and take-offs from drawings.</span></p>
       </li>
-      <li>
+      <li class="reveal">
         <div class="t-date">2023 — 2025</div>
         <div class="t-role"><h3><span lang="ar">مهندس مدني</span><span lang="en">Civil Engineer</span></h3><span><span lang="ar">مشروع مدرسة حكومية · داقوق، كركوك</span><span lang="en">Government school project · Daquq, Kirkuk</span></span></div>
         <p class="t-desc"><span lang="ar">إدارة أعمال التنفيذ من البداية حتى التسليم لمدرسة من طابقين، والتنسيق مع الموردين، وإعداد جداول الكميات وكشوفات الدفع.</span><span lang="en">Managed execution through handover of a two-floor school, coordinated suppliers, and prepared BOQs and payment requests.</span></p>
@@ -344,7 +370,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <!-- ===== المشاريع ===== -->
 <section class="projects-sec" id="projects">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div>
         <p class="kicker"><span lang="ar">المشاريع المنفّذة</span><span lang="en">Selected projects</span></p>
         <h2><span lang="ar">مشاريع أشرفت على تنفيذها</span><span lang="en">Projects I delivered on site</span></h2>
@@ -352,7 +378,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <p><span lang="ar">صور من مواقع العمل خلال مراحل التنفيذ المختلفة، ويمكن تكبير أي صورة بالنقر عليها.</span><span lang="en">Site photos across construction stages. Tap any photo to enlarge.</span></p>
     </div>
 
-    <article class="project">
+    <article class="project reveal">
       <div class="gallery" data-g="1">
         <button type="button"><img src="assets/project-1.jpg" alt="Commercial building glass facade" loading="lazy"></button>
         <button type="button"><img src="assets/project-1-1.jpg" alt="Concrete frame stage" loading="lazy"></button>
@@ -373,7 +399,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       </div>
     </article>
 
-    <article class="project">
+    <article class="project reveal">
       <div class="gallery" data-g="2">
         <button type="button"><img src="assets/project-2.jpg" alt="School columns stage" loading="lazy"></button>
         <button type="button"><img src="assets/project-2-1.jpg" alt="Raft reinforcement" loading="lazy"></button>
@@ -394,7 +420,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       </div>
     </article>
 
-    <article class="project">
+    <article class="project reveal">
       <div class="gallery" data-g="3">
         <button type="button"><img src="assets/project-3.jpg" alt="3D residential design render" loading="lazy"></button>
         <button type="button"><img src="assets/project-3-1.jpg" alt="Front elevation render" loading="lazy"></button>
@@ -420,7 +446,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <!-- ===== البحث العلمي ===== -->
 <section id="research">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div>
         <p class="kicker"><span lang="ar">التعليم والبحث العلمي</span><span lang="en">Education &amp; research</span></p>
         <h2><span lang="ar">بحث يربط النمذجة الإنشائية بواقع الموقع</span><span lang="en">Research that links structural modelling to site reality</span></h2>
@@ -428,7 +454,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <p><span lang="ar">ماجستير في الهندسة المدنية من جامعة أردبيل، وبكالوريوس في الهندسة المدنية من جامعة كركوك.</span><span lang="en">M.Sc. in Civil Engineering, Ardabil University. B.Sc. in Civil Engineering, University of Kirkuk.</span></p>
     </div>
 
-    <article class="paper">
+    <article class="paper reveal">
       <div>
         <span class="badge"><span lang="ar">رسالة الماجستير · جامعة أردبيل</span><span lang="en">M.Sc. thesis · Ardabil University</span></span>
         <h3>
@@ -453,7 +479,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       </div>
     </article>
 
-    <article class="paper">
+    <article class="paper reveal">
       <div>
         <span class="badge"><span lang="ar">مشروع التخرج · جامعة كركوك</span><span lang="en">B.Sc. graduation project · University of Kirkuk</span></span>
         <h3>
@@ -475,10 +501,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </article>
 
     <div class="edu-row">
-      <div class="edu"><small><span lang="ar">الماجستير</span><span lang="en">Master's</span></small><b><span lang="ar">الهندسة المدنية</span><span lang="en">Civil Engineering</span></b><span lang="ar">جامعة أردبيل</span><span lang="en">Ardabil University</span></div>
-      <div class="edu"><small><span lang="ar">البكالوريوس</span><span lang="en">Bachelor's</span></small><b><span lang="ar">الهندسة المدنية</span><span lang="en">Civil Engineering</span></b><span lang="ar">جامعة كركوك · 2023</span><span lang="en">University of Kirkuk · 2023</span></div>
-      <div class="edu"><small><span lang="ar">الدورات</span><span lang="en">Training</span></small><b>AutoCAD · Total Station</b><span lang="ar">دورتان تدريبيتان معتمدتان</span><span lang="en">Two training courses</span></div>
-      <div class="edu"><small><span lang="ar">اللغات</span><span lang="en">Languages</span></small><b><span lang="ar">العربية · التركية · الإنجليزية</span><span lang="en">Arabic · Turkish · English</span></b><span lang="ar">الأم · جيد · متوسط</span><span lang="en">Native · Good · Intermediate</span></div>
+      <div class="edu reveal"><small><span lang="ar">الماجستير</span><span lang="en">Master's</span></small><b><span lang="ar">الهندسة المدنية</span><span lang="en">Civil Engineering</span></b><span lang="ar">جامعة أردبيل</span><span lang="en">Ardabil University</span></div>
+      <div class="edu reveal"><small><span lang="ar">البكالوريوس</span><span lang="en">Bachelor's</span></small><b><span lang="ar">الهندسة المدنية</span><span lang="en">Civil Engineering</span></b><span lang="ar">جامعة كركوك · 2023</span><span lang="en">University of Kirkuk · 2023</span></div>
+      <div class="edu reveal"><small><span lang="ar">الدورات</span><span lang="en">Training</span></small><b>AutoCAD · Total Station</b><span lang="ar">دورتان تدريبيتان معتمدتان</span><span lang="en">Two training courses</span></div>
+      <div class="edu reveal"><small><span lang="ar">اللغات</span><span lang="en">Languages</span></small><b><span lang="ar">العربية · التركية · الإنجليزية</span><span lang="en">Arabic · Turkish · English</span></b><span lang="ar">الأم · جيد · متوسط</span><span lang="en">Native · Good · Intermediate</span></div>
     </div>
   </div>
 </section>
@@ -486,7 +512,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <!-- ===== الخدمات ===== -->
 <section id="services" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div>
         <p class="kicker"><span lang="ar">الخدمات</span><span lang="en">Services</span></p>
         <h2><span lang="ar">ما أقدّمه للشركات وأصحاب المشاريع</span><span lang="en">What I offer contractors and owners</span></h2>
@@ -494,10 +520,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <p><span lang="ar">خدمات هندسية تغطي المشروع من المخطط والكميات إلى التنفيذ والمتابعة والتوثيق.</span><span lang="en">Engineering services covering a project from drawings and quantities to execution, tracking and documentation.</span></p>
     </div>
     <div class="services">
-      <div class="svc"><span class="n">01</span><h3><span lang="ar">الإشراف على التنفيذ</span><span lang="en">Site supervision</span></h3><p><span lang="ar">الإشراف على الأعمال الإنشائية والمعمارية، ومطابقة التنفيذ للمخططات والمواصفات، وفحوصات الجودة.</span><span lang="en">Structural and architectural works checked against drawings and specifications, with quality control.</span></p></div>
-      <div class="svc"><span class="n">02</span><h3><span lang="ar">حساب الكميات وإعداد جداولها</span><span lang="en">BOQ &amp; quantity take-off</span></h3><p><span lang="ar">إعداد جداول الكميات (BOQ) واستخراج الكميات من المخططات الهندسية.</span><span lang="en">Bills of quantities and take-off from engineering drawings.</span></p></div>
-      <div class="svc"><span class="n">03</span><h3><span lang="ar">كشوفات الدفع والتوثيق</span><span lang="en">Payment requests &amp; documentation</span></h3><p><span lang="ar">إعداد كشوفات الدفع، ومتابعة سير العمل مقارنةً بالجدول الزمني.</span><span lang="en">Payment documentation and progress tracking against the schedule.</span></p></div>
-      <div class="svc"><span class="n">04</span><h3><span lang="ar">أنظمة إدارة المشاريع</span><span lang="en">Project management systems</span></h3><p><span lang="ar">تطبيق نظام إدارة المشاريع الإنشائية على مشروعكم أو شركتكم.</span><span lang="en">Deploying the construction management system for your project or company.</span></p></div>
+      <div class="svc reveal"><span class="n">01</span><h3><span lang="ar">الإشراف على التنفيذ</span><span lang="en">Site supervision</span></h3><p><span lang="ar">الإشراف على الأعمال الإنشائية والمعمارية، ومطابقة التنفيذ للمخططات والمواصفات، وفحوصات الجودة.</span><span lang="en">Structural and architectural works checked against drawings and specifications, with quality control.</span></p></div>
+      <div class="svc reveal"><span class="n">02</span><h3><span lang="ar">حساب الكميات وإعداد جداولها</span><span lang="en">BOQ &amp; quantity take-off</span></h3><p><span lang="ar">إعداد جداول الكميات (BOQ) واستخراج الكميات من المخططات الهندسية.</span><span lang="en">Bills of quantities and take-off from engineering drawings.</span></p></div>
+      <div class="svc reveal"><span class="n">03</span><h3><span lang="ar">كشوفات الدفع والتوثيق</span><span lang="en">Payment requests &amp; documentation</span></h3><p><span lang="ar">إعداد كشوفات الدفع، ومتابعة سير العمل مقارنةً بالجدول الزمني.</span><span lang="en">Payment documentation and progress tracking against the schedule.</span></p></div>
+      <div class="svc reveal"><span class="n">04</span><h3><span lang="ar">أنظمة إدارة المشاريع</span><span lang="en">Project management systems</span></h3><p><span lang="ar">تطبيق نظام إدارة المشاريع الإنشائية على مشروعكم أو شركتكم.</span><span lang="en">Deploying the construction management system for your project or company.</span></p></div>
     </div>
     <div class="skills">
       <span class="skill">AutoCAD</span><span class="skill">Revit</span><span class="skill">Abaqus</span><span class="skill">Microsoft Excel</span><span class="skill">Microsoft Word</span><span class="skill">Google Apps Script</span><span class="skill">Total Station</span><span class="skill">Automatic Level</span>
@@ -508,7 +534,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <!-- ===== نظام إدارة المشاريع ===== -->
 <section class="system" id="system">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div>
         <p class="kicker"><span lang="ar">نظام إدارة المشاريع الإنشائية</span><span lang="en">Construction project management system</span></p>
         <h2><span lang="ar">نظام صمّمته وطوّرته بنفسي لإدارة الموقع</span><span lang="en">A site management system I designed and built</span></h2>
@@ -516,23 +542,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <p><span lang="ar">يعمل من المتصفح والهاتف على منصة Google Apps Script، ويشمل التقارير اليومية والجدول الزمني والعقود والسلف والتقارير المالية، ولا يطّلع كل مستخدم إلا على ما تسمح به صلاحياته.</span><span lang="en">Runs in the browser and on phones on Google Apps Script, covering daily reports, scheduling, contracts, advances and financial reporting, with role-based access.</span></p>
     </div>
 
-    <div class="facts3">
+    <div class="facts3 reveal">
       <div><small><span lang="ar">المشكلة</span><span lang="en">Problem</span></small><b><span lang="ar">تشتّت بيانات الموقع</span><span lang="en">Scattered site data</span></b><p><span lang="ar">تُدار التقارير والعمالة والعروض والسلف عادةً بالأوراق ورسائل واتساب، فلا تصل صورة واضحة عن وضع المشروع إلى الإدارة إلا متأخرة.</span><span lang="en">Reports, labor, quotes and advances live on paper and WhatsApp, so management sees the project status late.</span></p></div>
       <div><small><span lang="ar">الحل</span><span lang="en">Solution</span></small><b><span lang="ar">نظام واحد من الموقع إلى الإدارة</span><span lang="en">One system from site to office</span></b><p><span lang="ar">يرفع المهندس تقريره اليومي، فيعتمده المدير أو يعيده للتعديل، ويُصدَر بصيغة PDF، وتُجمع التكاليف تلقائياً في التقرير المالي.</span><span lang="en">Engineers submit daily reports, managers approve or return them, PDFs are generated and costs roll into the financial report.</span></p></div>
       <div><small><span lang="ar">الإصدار الحالي</span><span lang="en">Current release</span></small><b><span lang="ar">الإصدار الثالث V3.0</span><span lang="en">Version 3.0</span></b><p><span lang="ar">ثلاثة أدوار للمستخدمين، وعشر وحدات تغطي دورة العمل من التقرير اليومي حتى التقرير المالي.</span><span lang="en">Three user roles and ten modules covering the workflow from daily report to financial report.</span></p></div>
     </div>
 
     <!-- عند جاهزية الفيديو: تُستبدل هذه الصورة بـ iframe من يوتيوب (Unlisted) -->
-    <div class="screen">
+    <div class="screen reveal">
       <div class="bar"><i></i><i></i><i></i></div>
       <img src="assets/system-dashboard.jpg" alt="System dashboard (demo data)" loading="lazy" data-z>
     </div>
     <p class="screen-cap"><span lang="ar">لوحة التحكم ببيانات تجريبية: المشاريع، والتقارير، والمصروفات، والطلبات بانتظار القرار.</span><span lang="en">Dashboard with demo data: projects, reports, expenses and items awaiting a decision.</span></p>
 
     <div class="feats">
-      <div class="feat"><div class="shot"><img src="assets/screenshot-1.jpg" alt="Daily report form" loading="lazy" data-z></div><h3><span lang="ar">التقرير اليومي</span><span lang="en">Daily report</span></h3><p><span lang="ar">الأعمال المنجزة، والعمالة وأجورها، والآليات، والمواد، والمصروفات، وحالة الطقس، وما يصل إلى خمس صور، مع احتساب المجاميع تلقائياً.</span><span lang="en">Work items, labor and wages, equipment, materials, expenses, weather and up to 5 photos, with automatic totals.</span></p></div>
-      <div class="feat"><div class="shot"><img src="assets/screenshot-2.jpg" alt="Tasks and Gantt chart" loading="lazy" data-z></div><h3><span lang="ar">المهام والمخطط الزمني</span><span lang="en">Tasks &amp; Gantt chart</span></h3><p><span lang="ar">نسبة إنجاز كل مهمة، مع إبراز المهام المتأخرة باللون الأحمر تلقائياً.</span><span lang="en">Progress per task, with delayed tasks flagged in red automatically.</span></p></div>
-      <div class="feat"><div class="shot"><img src="assets/screenshot-3.jpg" alt="Manager review of reports" loading="lazy" data-z></div><h3><span lang="ar">المراجعة والصلاحيات</span><span lang="en">Review &amp; permissions</span></h3><p><span lang="ar">لكلٍّ من مدير النظام ومدير المشروع والمهندس شاشاته الخاصة، ويملك المدير صلاحية اعتماد التقارير أو رفضها أو إعادتها للتعديل.</span><span lang="en">Admin, project manager and engineer each get their own screens; managers approve, reject or return reports.</span></p></div>
+      <div class="feat reveal"><div class="shot"><img src="assets/screenshot-1.jpg" alt="Daily report form" loading="lazy" data-z></div><h3><span lang="ar">التقرير اليومي</span><span lang="en">Daily report</span></h3><p><span lang="ar">الأعمال المنجزة، والعمالة وأجورها، والآليات، والمواد، والمصروفات، وحالة الطقس، وما يصل إلى خمس صور، مع احتساب المجاميع تلقائياً.</span><span lang="en">Work items, labor and wages, equipment, materials, expenses, weather and up to 5 photos, with automatic totals.</span></p></div>
+      <div class="feat reveal"><div class="shot"><img src="assets/screenshot-2.jpg" alt="Tasks and Gantt chart" loading="lazy" data-z></div><h3><span lang="ar">المهام والمخطط الزمني</span><span lang="en">Tasks &amp; Gantt chart</span></h3><p><span lang="ar">نسبة إنجاز كل مهمة، مع إبراز المهام المتأخرة باللون الأحمر تلقائياً.</span><span lang="en">Progress per task, with delayed tasks flagged in red automatically.</span></p></div>
+      <div class="feat reveal"><div class="shot"><img src="assets/screenshot-3.jpg" alt="Manager review of reports" loading="lazy" data-z></div><h3><span lang="ar">المراجعة والصلاحيات</span><span lang="en">Review &amp; permissions</span></h3><p><span lang="ar">لكلٍّ من مدير النظام ومدير المشروع والمهندس شاشاته الخاصة، ويملك المدير صلاحية اعتماد التقارير أو رفضها أو إعادتها للتعديل.</span><span lang="en">Admin, project manager and engineer each get their own screens; managers approve, reject or return reports.</span></p></div>
     </div>
 
     <ul class="modules">
@@ -561,15 +587,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <p class="lead"><span lang="ar">للاستفسار عن فرص العمل أو التعاون في المشاريع، أو لطلب عرض توضيحي لنظام إدارة المشاريع، يسعدني تواصلكم عبر إحدى القنوات الآتية.</span><span lang="en">For job opportunities, project collaboration, or a demo of the management system, reach me through any of these channels.</span></p>
     </div>
     <div class="channels">
-      <a class="ch" href="https://wa.me/9647741163454" target="_blank" rel="noopener">
+      <a class="ch reveal" href="https://wa.me/9647741163454" target="_blank" rel="noopener">
         <span class="ic" style="background:#1f8f4e"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>
         <span><small><span lang="ar">واتساب</span><span lang="en">WhatsApp</span></small><b>+964 774 116 3454</b></span>
       </a>
-      <a class="ch" href="mailto:alsalafi9ali9@gmail.com">
+      <a class="ch reveal" href="mailto:alsalafi9ali9@gmail.com">
         <span class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v.5l7 4.5 7-4.5V7zm14 2.9-7 4.5-7-4.5V17h14z"/></svg></span>
         <span><small><span lang="ar">البريد الإلكتروني</span><span lang="en">Email</span></small><b>alsalafi9ali9@gmail.com</b></span>
       </a>
-      <a class="ch" href="https://www.linkedin.com/in/ali-najeeb-khorshed-saied-35b2353b7" target="_blank" rel="noopener">
+      <a class="ch reveal" href="https://www.linkedin.com/in/ali-najeeb-khorshed-saied-35b2353b7" target="_blank" rel="noopener">
         <span class="ic" style="background:#0a66c2"><svg viewBox="0 0 24 24"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zm6 0h2.9v1.7h.1c.4-.8 1.4-1.9 3.1-1.9 3.3 0 3.9 2.2 3.9 5V21h-3v-6.4c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21H9z"/></svg></span>
         <span><small>LinkedIn</small><b>Ali Najeeb Khorshed Saied</b></span>
       </a>
@@ -605,6 +631,40 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   setLang(new URLSearchParams(location.search).get("lang")||saved||"ar");
   document.getElementById("langBtn").addEventListener("click",()=>setLang(root.lang==="ar"?"en":"ar"));
   document.getElementById("year").textContent=new Date().getFullYear();
+
+
+  // الحركات عند التمرير
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".timeline,.services,.edu-row,.feats,.channels,.figures .wrap").forEach(g=>{
+    [...g.querySelectorAll(".reveal")].forEach((el,k)=>el.style.setProperty("--d",(k*0.1)+"s"));
+  });
+  const countUp=b=>{
+    const t=b.textContent,m=t.match(/[\d,.]+/);if(!m||reduce)return;
+    const raw=m[0],end=parseFloat(raw.replace(/,/g,"")),dec=(raw.split(".")[1]||"").length,comma=raw.includes(",");
+    const pre=t.slice(0,m.index),post=t.slice(m.index+raw.length),t0=performance.now(),dur=1600;
+    const fmt=v=>{let x=v.toFixed(dec);if(comma)x=Number(x).toLocaleString("en-US",{minimumFractionDigits:dec});return pre+x+post};
+    const tick=now=>{const p=Math.min((now-t0)/dur,1),e=1-Math.pow(1-p,3);b.textContent=fmt(end*e);if(p<1)requestAnimationFrame(tick);else b.textContent=t};
+    requestAnimationFrame(tick);
+  };
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add("in");
+    if(e.target.matches(".fig"))countUp(e.target.querySelector("b"));
+    io.unobserve(e.target);
+  }),{threshold:.15,rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+  // شريط التقدم، ظل الترويسة، والقسم الحالي في القائمة
+  const prog=document.getElementById("prog"),hdr=document.querySelector("header");
+  const links=[...document.querySelectorAll(".nav nav a")],secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+  const onScroll=()=>{
+    const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    prog.style.width=(max>0?h.scrollTop/max*100:0)+"%";
+    hdr.classList.toggle("scrolled",h.scrollTop>10);
+    let cur=-1;secs.forEach((sec,k)=>{if(sec&&sec.getBoundingClientRect().top<140)cur=k});
+    links.forEach((a,k)=>a.classList.toggle("active",k===cur));
+  };
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
 
   // عارض الصور مع التنقل
   const lb=document.getElementById("lb"),lbi=lb.querySelector("img");
