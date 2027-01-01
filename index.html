@@ -298,6 +298,69 @@ html[dir=rtl] .about-pic::before{inset:18px 18px -18px -18px}
 @media(max-width:480px){.row2{grid-template-columns:1fr}}
 .tagline{font:500 13px var(--head);color:var(--gold-text);letter-spacing:.03em}
 
+
+/* ===== الموبايل ===== */
+.burger,.drawer,.mbar,.more{display:none}
+@media(max-width:900px){
+  .burger{display:grid;gap:5px;place-content:center;width:44px;height:44px;border:0;background:none;cursor:pointer;margin-inline-start:6px;order:3}
+  .burger i{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s}
+  .burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded=true] i:nth-child(2){opacity:0}
+  .burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .lang{padding:6px 12px;min-height:38px;font-size:13px}
+  .drawer{display:flex;flex-direction:column;position:fixed;inset:68px 0 0 0;z-index:29;background:var(--bg);padding:24px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+  .drawer.open{opacity:1;visibility:visible;transform:none}
+  .drawer-nav{display:grid}
+  .drawer-nav a{text-decoration:none;font:600 22px var(--head);padding:16px 4px;border-bottom:1px solid var(--line)}
+  .drawer-cta{margin-top:24px;justify-content:center}
+  body.menu-open{overflow:hidden}
+}
+@media(max-width:760px){
+  body{padding-bottom:74px}
+  .wa{display:none}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;inset-inline:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:12px;text-decoration:none;font:500 14.5px var(--head);border:1.5px solid var(--line);color:var(--ink)}
+  .mbar a:first-child{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+  .mbar a.main{background:var(--blue);border-color:var(--blue);color:#fff}
+  .mbar svg{width:19px;height:19px;fill:currentColor;flex:none}
+  section{padding:56px 0}
+  .wrap{padding:0 18px}
+  .sec-head{margin-bottom:30px;gap:14px}
+  .sec-head h2,.about h2,.request h2{font-size:28px}
+  .hero h1{font-size:36px}
+  .role{font-size:17px;margin:10px 0 16px}
+  .lead{font-size:16.5px;margin-bottom:24px}
+  .hero-text .btns{display:grid;grid-template-columns:1fr 1fr}
+  .hero-text .btn{justify-content:center;padding:0 12px;font-size:15px}
+  .idcard{inset-inline-start:14px;bottom:14px;padding:8px 14px 8px 8px}
+  .idcard img{width:46px;height:46px}
+  .project h3{font-size:24px}
+  .specs dd{font-size:19px}
+  .paper{padding:22px 18px}
+  .paper h3{font-size:19px}
+  .absbox{max-height:9.5em;overflow:hidden;position:relative;transition:max-height .5s}
+  .absbox::after{content:"";position:absolute;inset:auto 0 0 0;height:3.5em;background:linear-gradient(to bottom,transparent,var(--paper))}
+  .absbox.open{max-height:none}
+  .absbox.open::after{display:none}
+  .more{display:inline-flex;align-items:center;gap:6px;margin:4px 0 10px;background:none;border:0;color:var(--blue);font:600 15px var(--head);cursor:pointer;min-height:44px;padding:0}
+  :root:not([data-theme=light]) .more{color:light-dark(var(--blue),#d9bb73)}
+  .keyfigs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .kf{padding:4px 12px}
+  .kf b{font-size:24px}
+  .feats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-18px;padding:0 18px 8px;scrollbar-width:none}
+  .feats::-webkit-scrollbar{display:none}
+  .feat{flex:0 0 84%;scroll-snap-align:center}
+  .modules li{font-size:13px;padding:6px 12px}
+  .facts3 div{padding:18px}
+  .timeline li{padding:22px 0}
+  .t-role h3{font-size:19px}
+  .svc{padding:22px 0!important}
+  .about-pic{max-width:340px;margin-inline:auto}
+  .contact h2{font-size:30px}
+  .ch{padding:14px 16px}
+  footer{padding-bottom:20px}
+}
+
 /* ===== الحركات ===== */
 .progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:var(--orange);z-index:50;transition:width .1s linear}
 header{transition:box-shadow .3s,background .3s}
@@ -340,9 +403,24 @@ header.scrolled{box-shadow:0 6px 24px rgba(10,20,40,.08)}
       <a href="#request"><span lang="ar">طلب خدمة</span><span lang="en">Request</span></a>
       <a href="#contact"><span lang="ar">التواصل</span><span lang="en">Contact</span></a>
     </nav>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
     <button class="lang" id="langBtn" type="button" aria-label="Switch language"><span lang="ar">English</span><span lang="en">العربية</span></button>
   </div>
 </header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <nav class="drawer-nav">
+      <a href="#about"><span lang="ar">من أنا</span><span lang="en">About</span></a>
+      <a href="#career"><span lang="ar">المسار المهني</span><span lang="en">Career</span></a>
+      <a href="#projects"><span lang="ar">المشاريع</span><span lang="en">Projects</span></a>
+      <a href="#research"><span lang="ar">البحث العلمي</span><span lang="en">Research</span></a>
+      <a href="#services"><span lang="ar">الخدمات</span><span lang="en">Services</span></a>
+      <a href="#system"><span lang="ar">نظام إدارة المشاريع</span><span lang="en">PM System</span></a>
+      <a href="#request"><span lang="ar">طلب خدمة</span><span lang="en">Request</span></a>
+      <a href="#contact"><span lang="ar">التواصل</span><span lang="en">Contact</span></a>
+    </nav>
+  <a class="btn btn-main drawer-cta" href="#request"><span lang="ar">اطلب خدمة</span><span lang="en">Request a service</span></a>
+</div>
+
 
 <main id="top">
 
@@ -535,14 +613,14 @@ header.scrolled{box-shadow:0 6px 24px rgba(10,20,40,.08)}
           <span lang="ar">دراسة الاستجابة الديناميكية للبلاطات الخرسانية المسلحة المسطحة تحت تأثير الفتحات المُستحدثة بعد الإنشاء</span>
           <span lang="en">Investigating the Dynamic Response of Reinforced Concrete Flat Slabs under the Influence of Post-Constructed Openings</span>
         </h3>
-        <p class="abs">
+        <div class="absbox"><p class="abs">
           <span lang="ar">كثيراً ما تُقطع فتحات في البلاطات الخرسانية المسلحة المسطحة القائمة بعد إنشائها، مما يؤدي إلى إزالة جزء من الخرسانة وقطع حديد التسليح، غير أن أثر ذلك في الأداء الديناميكي للبلاطة في حالة الخدمة نادراً ما يُقاس كمياً. تتناول هذه الدراسة هذا الأثر باستخدام نماذج العناصر المحددة في برنامج Abaqus، بعد التحقق من صحة أسلوب النمذجة بمقارنته بنتائج تجارب منشورة. حُلّلت سبعة نماذج لبلاطة مسطحة أبعادها 15 × 15 م: بلاطة مرجعية سليمة، وست بلاطات ذات فتحات مركزية مربعة أو دائرية بأبعاد 0.3 و0.6 و0.9 م، لدراسة الأثر المشترك لإزالة الخرسانة وقطع التسليح في الترددات الطبيعية وأشكال الأنماط والجساءة الديناميكية والاستجابة الناتجة عن حركة المشاة.</span>
           <span lang="en">Openings are often cut into existing reinforced concrete flat slabs after construction, which removes concrete and severs reinforcement, yet their effect on the slab's dynamic serviceability is rarely quantified. This study investigates that effect using finite element models in Abaqus, after validating the modelling approach against published experimental tests. Seven models of a 15 × 15 m flat slab were analysed: an intact reference slab and six slabs with square or circular central openings of 0.3, 0.6 and 0.9 m, studying the combined effect of concrete removal and rebar cutting on natural frequencies, mode shapes, dynamic stiffness and footfall-induced response.</span>
         </p>
         <p class="abs">
           <span lang="ar">أظهرت النتائج أن الترددات الطبيعية وأشكال الأنماط العامة لم تتأثر إلا تأثراً طفيفاً، في حين انخفضت الجساءة الديناميكية الموضعية وارتفع التسارع قرب الفتحة في حالة الفتحة المربعة 0.9 م، مع بقاء جميع النماذج ضمن حدود الراحة المحددة في الدليل التصميمي AISC Design Guide 11.</span>
           <span lang="en">The results show that natural frequencies and global mode shapes are barely affected, while local dynamic stiffness drops and acceleration near the opening rises for the 0.9 m square opening; all models stay within the AISC Design Guide 11 comfort limit.</span>
-        </p>
+        </p></div><button class="more" type="button"><span lang="ar">اقرأ الملخص كاملاً</span><span lang="en">Read full abstract</span></button>
         <div class="tags"><span class="tag">Abaqus FEA</span><span class="tag">Modal analysis</span><span class="tag">MAC ≥ 0.985</span><span class="tag">Footfall vibration</span><span class="tag">AISC DG11</span></div>
       </div>
       <div class="keyfigs">
@@ -561,10 +639,10 @@ header.scrolled{box-shadow:0 6px 24px rgba(10,20,40,.08)}
           <span lang="en">A Comparative Experimental Investigation of Natural Agricultural Wastes as Coagulant Aids with Alum for Water Turbidity Removal</span>
         </h3>
         <p class="authors"><span lang="ar">علي نجيب خورشيد، دوراد نور الدين، أحمد وليد مزبان · قسم الهندسة المدنية، كلية الهندسة، جامعة كركوك</span><span lang="en">Ali Najeeb Khorshed, Dorad Noralden, Ahmed Walid Mzban · Department of Civil Engineering, University of Kirkuk</span></p>
-        <p class="abs">
+        <div class="absbox"><p class="abs">
           <span lang="ar">تتناول الدراسة إمكانية استخدام مسحوق قشور الجوز ومسحوق قشور الرمان، وهما من المخلفات الزراعية، مساعداتِ تخثيرٍ مع الشبّ في معالجة مياه الشرب، بهدف تحسين كفاءة إزالة العكارة وتقليل الاعتماد على المواد الكيميائية. جُمعت عينات المياه الخام من نهر الزاب الأسفل في منطقة آلتون كوبري، أحد مصادر تغذية محطات معالجة المياه في مدينة كركوك، وأُجريت التجارب بجهاز اختبار الجرّة (Jar Test) على كل مادة منفردة، ثم مخلوطة مع الشبّ بنسب مختلفة، إضافةً إلى خليط ثلاثي، باستخدام الشبّ المعتمد في مشروع ماء كركوك الموحد والشبّ المختبري، لتحديد أنسب المواد والجرعات ونسب الخلط.</span>
           <span lang="en">The study investigates walnut shell powder and pomegranate peel powder, two agricultural wastes, as coagulant aids with alum in drinking-water treatment, aiming to improve turbidity removal and reduce reliance on chemicals. Raw water was sampled from the Lesser Zab River at Altun Kupri, a source for Kirkuk's treatment plants. Jar tests evaluated each material alone, in binary mixtures with alum at different proportions, and in a ternary mix, using both the alum of the Unified Kirkuk Water Project and laboratory-grade alum, to identify the best materials, dosages and mixing proportions.</span>
-        </p>
+        </p></div><button class="more" type="button"><span lang="ar">اقرأ الملخص كاملاً</span><span lang="en">Read full abstract</span></button>
         <div class="tags"><span class="tag">Jar Test</span><span class="tag">Coagulation &amp; flocculation</span><span class="tag">Water treatment</span><span class="tag">Lesser Zab River</span></div>
       </div>
       <div class="keyfigs">
@@ -739,6 +817,11 @@ header.scrolled{box-shadow:0 6px 24px rgba(10,20,40,.08)}
   <button class="nx" type="button" aria-label="Next">›</button>
 </div>
 
+<div class="mbar" role="navigation" aria-label="Quick actions">
+  <a href="https://wa.me/9647741163454" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span lang="ar">واتساب</span><span lang="en">WhatsApp</span></a>
+  <a href="tel:+9647741163454"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span lang="ar">اتصال</span><span lang="en">Call</span></a>
+  <a class="main" href="#request"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3zm4 5h8V7H8zm0 4h5v-2H8z"/></svg><span lang="ar">طلب خدمة</span><span lang="en">Request</span></a>
+</div>
 <a class="wa" href="https://wa.me/9647741163454" target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
 </a>
@@ -811,6 +894,16 @@ header.scrolled{box-shadow:0 6px 24px rgba(10,20,40,.08)}
     window.open(url,"_blank","noopener")||(location.href=url);
     rmsg.className="req-msg ok";rmsg.textContent=ar?"تم تجهيز رسالتك، أكمل الإرسال من التطبيق الذي فُتح.":"Your message is ready, finish sending in the app that opened.";
   });
+
+
+  // قائمة الموبايل
+  const burger=document.getElementById("burger"),drawer=document.getElementById("drawer");
+  const setMenu=o=>{drawer.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);drawer.setAttribute("aria-hidden",!o);document.body.classList.toggle("menu-open",o)};
+  burger.addEventListener("click",()=>setMenu(!drawer.classList.contains("open")));
+  drawer.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+  addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+  // الملخصات القابلة للتوسيع
+  document.querySelectorAll(".more").forEach(b=>b.addEventListener("click",()=>{const box=b.previousElementSibling;box.classList.add("open");b.remove()}));
 
   // عارض الصور مع التنقل
   const lb=document.getElementById("lb"),lbi=lb.querySelector("img");
