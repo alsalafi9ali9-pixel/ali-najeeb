@@ -22,6 +22,9 @@
 <meta name="twitter:image" content="https://alsalafi9ali9-pixel.github.io/ali-najeeb/assets/og-image.jpg">
 <link rel="canonical" href="https://alsalafi9ali9-pixel.github.io/ali-najeeb/">
 
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DX67MG3MPY"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DX67MG3MPY');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
@@ -904,6 +907,19 @@ header.scrolled{box-shadow:0 6px 24px rgba(10,20,40,.08)}
   addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
   // الملخصات القابلة للتوسيع
   document.querySelectorAll(".more").forEach(b=>b.addEventListener("click",()=>{const box=b.previousElementSibling;box.classList.add("open");b.remove()}));
+
+
+  // تتبع الأحداث المهمة في الإحصائيات
+  const track=(n,p)=>{try{window.gtag&&gtag("event",n,p||{})}catch(e){}};
+  document.addEventListener("click",e=>{
+    const a=e.target.closest("a");if(!a)return;const h=a.getAttribute("href")||"";
+    if(h.includes("wa.me"))track("whatsapp_click");
+    else if(h.startsWith("tel:"))track("phone_click");
+    else if(h.startsWith("mailto:"))track("email_click");
+    else if(h.includes("cv.pdf"))track("cv_download");
+    else if(h.includes("linkedin.com"))track("linkedin_click");
+  });
+  document.getElementById("reqForm").addEventListener("submit",()=>track("service_request",{method:via}));
 
   // عارض الصور مع التنقل
   const lb=document.getElementById("lb"),lbi=lb.querySelector("img");
